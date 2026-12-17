@@ -1,0 +1,18 @@
+title = "Tyfi secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tyfi-plaid-credentials"
+description = "Plaid client ID or secret assigned in local configuration"
+regex = '''(?i)\b(?:plaid[ _-]*(?:client[ _-]*id|secret)|(?:production|sandbox)[ _-]+secret)\s*["']?\s*[:=]\s*["']?([a-f0-9]{24}|[a-f0-9]{30,128})\b'''
+secretGroup = 1
+keywords = ["plaid", "production", "sandbox"]
+
+[[rules]]
+id = "tyfi-plaid-token"
+description = "Plaid environment token"
+regex = '''\b((?:access|public|link|assets|processor|user)-(?:sandbox|development|production)-[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12})\b'''
+secretGroup = 1
+keywords = ["-sandbox-", "-development-", "-production-"]

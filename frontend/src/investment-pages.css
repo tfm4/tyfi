@@ -1,0 +1,140 @@
+.investment-pages {
+  display: grid;
+  gap: 24px;
+}
+.investment-pages > .card {
+  padding: 24px;
+  min-width: 0;
+}
+.investment-pages h2 {
+  margin-bottom: 12px;
+}
+.investment-pages h3 {
+  margin: 20px 0 10px;
+}
+.investment-pages p {
+  margin-bottom: 14px;
+  max-width: 85ch;
+}
+.investment-pages form {
+  margin-top: 16px;
+}
+.investment-pages fieldset {
+  border: 0;
+  padding: 0;
+  margin: 16px 0;
+  min-width: 0;
+}
+.investment-pages fieldset fieldset {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.investment-pages legend {
+  padding: 0 8px;
+  font-weight: 600;
+}
+.investment-pages label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.investment-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 4px 18px;
+}
+.investment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+.investment-pages .investment-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.investment-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.investment-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+.investment-stats strong {
+  display: block;
+  font-size: 30px;
+  margin: 6px 0;
+}
+.investment-stats small {
+  display: block;
+}
+.investment-chart {
+  width: 100%;
+  min-width: 0;
+  height: 280px;
+  margin: 24px 0;
+}
+.investment-results {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(150px, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.investment-results dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.investment-pages table button {
+  display: block;
+  white-space: normal;
+}
+.investment-pages select,
+.investment-pages input {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .investment-pages > .card {
+    padding: 18px;
+  }
+  .investment-results {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .investment-results dd {
+    margin-bottom: 12px;
+  }
+}
+.investment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 12px 0;
+}
+.investment-field > label {
+  margin: 0;
+}
+.investment-pages .finance-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.investment-pages .button {
+  max-width: 100%;
+  white-space: normal;
+}
+.investment-pages table {
+  width: 100%;
+  font-size: 13px;
+}
+.investment-pages th,
+.investment-pages td {
+  padding: 12px;
+  text-align: left;
+}

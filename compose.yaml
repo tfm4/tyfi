@@ -1,0 +1,79 @@
+name: household-finance
+services:
+  db:
+    build: ./database
+    command: [postgres, -c, log_min_error_statement=panic, -c, log_error_verbosity=terse]
+    environment:
+      POSTGRES_DB: finance
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets: [db_admin_password, db_app_password]
+    volumes:
+      - finance-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d finance"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    networks: [internal]
+  backend:
+    build: ./backend
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOUSEHOLD_USERNAME: ${HOUSEHOLD_USERNAME:-household}
+      HOUSEHOLD_ZONE: ${HOUSEHOLD_ZONE:-Europe/Berlin}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    secrets: [db_app_password, db_admin_password, household_password, token_key]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8080/actuator/health]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 45s
+    restart: unless-stopped
+    networks: [internal, outbound]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://127.0.0.1:8080/health]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks: [internal, outbound]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+  backup:
+    build: ./backup
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    volumes:
+      - ./backups:/backups
+      - ./backup/backup.py:/opt/backup/backup.py:ro
+    secrets: [db_admin_password, backup_key]
+    depends_on:
+      backend: {condition: service_healthy}
+    networks: [internal]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+volumes:
+  finance-data:
+networks:
+  internal: {internal: true}
+  outbound: {}
+secrets:
+  db_admin_password: {file: ./secrets/db_admin_password}
+  db_app_password: {file: ./secrets/db_app_password}
+  household_password: {file: ./secrets/household_password}
+  token_key: {file: ./secrets/token_key}
+  backup_key: {file: ./secrets/backup_key}

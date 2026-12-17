@@ -1,0 +1,134 @@
+.customize {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.customize > p {
+  max-width: 75ch;
+}
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.preset-choice {
+  text-align: left;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: inherit;
+  cursor: pointer;
+}
+.preset-choice:hover,
+.preset-choice:focus-visible {
+  outline: 2px solid var(--green);
+}
+.preset-choice span {
+  display: block;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.customize fieldset {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.customize legend {
+  padding: 0 8px;
+  font-weight: 600;
+}
+.feature-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.customize label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.customize input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.customize label:has(select) {
+  display: grid;
+  max-width: 320px;
+}
+.widget-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.widget-choice label {
+  flex: 1;
+}
+.widget-choice button {
+  background: var(--surface-soft);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: grab;
+  touch-action: none;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+}
+.widget-choice button:disabled {
+  opacity: 0.35;
+}
+.custom-dashboard {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+}
+.custom-dashboard > .card {
+  min-width: 0;
+}
+.widget-wide {
+  grid-column: span 8;
+}
+.widget-small {
+  grid-column: span 4;
+}
+.widget-full {
+  grid-column: 1/-1;
+}
+@media (max-width: 1100px) {
+  .widget-wide,
+  .widget-small {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 700px) {
+  .widget-wide,
+  .widget-small {
+    grid-column: 1/-1;
+  }
+}
+
+.customize input[type="checkbox"] {
+  accent-color: var(--green);
+}
+.preset-choice:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.widget-choice button:active {
+  cursor: grabbing;
+}
+.widget-dragging {
+  border-color: var(--green);
+  background: var(--surface-soft);
+}
+.widget-drop-target {
+  border-color: var(--green);
+  box-shadow: 0 -3px 0 var(--green);
+}

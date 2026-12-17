@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --text: #e4eae3;
+  --background: #111b18;
+  --surface: #1b2923;
+  --surface-alt: #17231e;
+  --surface-soft: #24362c;
+  --surface-hover: #304538;
+  --input: #14211b;
+  --green: #95c9af;
+  --primary: #2f7158;
+  --primary-hover: #388566;
+  --on-primary: #ffffff;
+  --muted: #a4b3a6;
+  --border: #405348;
+  --positive: #9acb9b;
+  --warning: #e3c980;
+  --warning-bg: #352f1e;
+  --warning-badge: #4e4327;
+  --danger: #ffb2a0;
+  --danger-bg: #3c2824;
+  --success-bg: #223c2b;
+  --warm: #dfb995;
+  --warm-bg: #3b3027;
+  --chart-grid: #405348;
+  --chart-fill: #294d3b;
+}
+
+.recharts-default-tooltip {
+  background: var(--surface) !important;
+  color: var(--text);
+  border-color: var(--border) !important;
+  border-radius: 8px;
+}
+.recharts-text {
+  fill: var(--muted);
+}
+.recharts-tooltip-label {
+  color: var(--text);
+}

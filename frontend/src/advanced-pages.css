@@ -1,0 +1,116 @@
+.advanced-pages {
+  display: grid;
+  gap: 24px;
+}
+.advanced-pages > .card {
+  padding: 24px;
+  min-width: 0;
+}
+.advanced-pages h2 {
+  margin-bottom: 14px;
+}
+.advanced-pages h3 {
+  margin: 16px 0;
+}
+.advanced-pages p {
+  margin-bottom: 14px;
+  max-width: 85ch;
+}
+.advanced-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 16px;
+}
+.advanced-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+  min-width: 0;
+}
+.advanced-field label {
+  font-size: 13px;
+}
+.advanced-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+.advanced-pages fieldset {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 16px 0;
+  min-width: 0;
+}
+.advanced-pages legend {
+  padding: 0 8px;
+  font-weight: 600;
+}
+.advanced-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.advanced-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+.advanced-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.advanced-metrics dt {
+  font-size: 13px;
+}
+.advanced-metrics dd {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.advanced-pages .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.advanced-pages table {
+  width: 100%;
+  font-size: 13px;
+}
+.advanced-pages td,
+.advanced-pages th {
+  padding: 12px;
+  text-align: left;
+}
+.advanced-pages .button {
+  white-space: normal;
+  max-width: 100%;
+}
+.advanced-plan {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+.saved-reports > div {
+  display: flex;
+  gap: 18px;
+  margin: 12px 0;
+}
+.advanced-chart {
+  width: 100%;
+  min-width: 0;
+  height: 280px;
+  margin: 24px 0;
+}
+.advanced-alert-amount {
+  font-size: 28px;
+  font-weight: 600;
+}

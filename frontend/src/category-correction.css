@@ -1,0 +1,64 @@
+.category-correction {
+  margin: auto;
+  width: min(580px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+.category-correction::backdrop {
+  background: #08120fcc;
+  backdrop-filter: blur(3px);
+}
+.category-correction p {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.category-correction fieldset {
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.category-correction label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.category-correction .category-rule-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.category-rule-toggle input {
+  width: auto;
+  accent-color: var(--green);
+}
+.category-rule-details {
+  padding: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.category-correction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.category-correction .error {
+  color: var(--danger);
+}
+
+.budget-actions {
+  white-space: nowrap;
+}
+.budget-actions > button + button {
+  margin-left: 8px;
+}

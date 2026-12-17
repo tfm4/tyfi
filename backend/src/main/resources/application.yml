@@ -1,0 +1,51 @@
+spring:
+  config:
+    import: "optional:configtree:/run/secrets/"
+  datasource:
+    url: jdbc:postgresql://db:5432/finance
+    username: finance_app
+    password: ${db_app_password}
+  flyway:
+    user: postgres
+    password: ${db_admin_password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+server:
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: strict
+        secure: ${COOKIE_SECURE:false}
+  error:
+    include-message: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+finance:
+  username: ${HOUSEHOLD_USERNAME:household}
+  password: ${household_password}
+  encryption-key: ${token_key}
+  zone: ${HOUSEHOLD_ZONE:Europe/Berlin}
+logging:
+  level:
+    root: WARN
+    local.household: INFO
+
+springdoc:
+  api-docs:
+    path: /api/openapi
+  swagger-ui:
+    enabled: false

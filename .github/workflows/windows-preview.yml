@@ -1,0 +1,88 @@
+name: Windows standalone validation
+on:
+  workflow_dispatch:
+    inputs:
+      upgrade_from:
+        description: Optional previous backend Git revision for the upgrade fixture
+        type: string
+      installer_only:
+        description: Run installer and WebView2 checks without repeating the portable stress suite
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build application
+        shell: pwsh
+        run: |
+          npm --prefix frontend ci
+          if($LASTEXITCODE -ne 0) { throw 'Frontend dependencies failed' }
+          npm --prefix frontend test
+          if($LASTEXITCODE -ne 0) { throw 'Frontend tests failed' }
+          npm --prefix frontend run build
+          if($LASTEXITCODE -ne 0) { throw 'Frontend build failed' }
+          mvn -f backend/pom.xml -B -ntp package
+          if($LASTEXITCODE -ne 0) { throw 'Backend build failed' }
+      - name: Package bundled Windows runtimes
+        shell: pwsh
+        run: ./scripts/package-windows.ps1 -RequireInstaller
+      - name: Extract actual downloadable package
+        id: portable
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content 'desktop/windows/Tyfi.csproj' -Raw)).Project.PropertyGroup.Version
+          Expand-Archive ".tools/releases/Tyfi-$version-windows-x64.zip" .tools/windows-package-under-test
+      - uses: actions/checkout@v4
+        if: inputs.upgrade_from != ''
+        with:
+          ref: ${{ inputs.upgrade_from }}
+          path: windows-upgrade-baseline
+          persist-credentials: false
+      - name: Build the previous backend for the upgrade test
+        if: inputs.upgrade_from != ''
+        shell: pwsh
+        run: |
+          mvn -f windows-upgrade-baseline/backend/pom.xml -B -ntp -DskipTests package
+          if ($LASTEXITCODE -ne 0) { throw 'Previous backend build failed' }
+      - name: Native Windows install, upgrade and uninstall
+        shell: pwsh
+        run: |
+          $options = @{}
+          $baseline = 'windows-upgrade-baseline/backend/target/finance-0.1.0.jar'
+          if (Test-Path -LiteralPath $baseline) { $options.PreviousBackendJar = $baseline }
+          ./scripts/test-windows-installer.ps1 @options
+      - name: Bundled database recovery and concurrency stress
+        if: ${{ !cancelled() && steps.portable.conclusion == 'success' && !inputs.installer_only }}
+        shell: pwsh
+        run: ./scripts/test-windows-stress.ps1 -PackageDirectory .tools/windows-package-under-test/Tyfi
+      - name: Native WebView2 smoke
+        if: ${{ !cancelled() && steps.portable.conclusion == 'success' }}
+        shell: pwsh
+        run: ./scripts/test-windows.ps1 -PackageDirectory .tools/windows-package-under-test/Tyfi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tyfi-windows-preview
+          path: |
+            .tools/releases/Tyfi-*-windows-x64.zip
+            .tools/releases/Tyfi-*-windows-x64-setup.exe
+          retention-days: 7

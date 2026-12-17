@@ -1,0 +1,82 @@
+.ledger-editor {
+  margin: auto;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--input);
+  color: var(--text);
+  box-shadow: 0 20px 80px #203c3040;
+}
+.ledger-editor::backdrop {
+  background: #203c3066;
+  backdrop-filter: blur(3px);
+}
+.ledger-editor-header,
+.ledger-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ledger-editor h2 {
+  margin: 0;
+}
+.ledger-editor p,
+.import-tools p {
+  overflow-wrap: anywhere;
+}
+.ledger-editor fieldset,
+.import-tools fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 0;
+}
+.ledger-editor legend,
+.import-tools legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.ledger-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--input);
+}
+.ledger-editor .ledger-split {
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: end;
+}
+.import-tools .import-tools-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.import-tools-toggle input {
+  width: auto;
+}
+.ledger-editor :focus-visible,
+.import-tools :focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .ledger-editor {
+    padding: 16px;
+  }
+  .ledger-editor .ledger-split {
+    grid-template-columns: 1fr;
+  }
+}

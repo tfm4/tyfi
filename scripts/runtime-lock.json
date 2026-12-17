@@ -1,0 +1,18 @@
+{
+  "postgresMacSource": {
+    "url": "https://ftp.postgresql.org/pub/source/v17.12/postgresql-17.12.tar.bz2",
+    "sha256": "9cf136a703d8ee2f83465c43be4e9e8e7930c82b0bfba13be7e2537be769ac55"
+  },
+  "postgresWindows": {
+    "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64-binaries.zip",
+    "sha256": "a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c"
+  },
+  "javaWindows": {
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jre_x64_windows_hotspot_25.0.5_8.zip",
+    "sha256": "da78d54a2fcdbba1e92d5e3f07dd30236f96297891c4a21a781c3f38f5c0beae"
+  },
+  "webviewWindows": {
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/52cfd0a8-f256-48d4-9b18-467f2b3cda78/MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+    "sha256": "d3cbe8fedb104282d745fff106993efead51ae94f5595a4e75804446a974f9c3"
+  }
+}

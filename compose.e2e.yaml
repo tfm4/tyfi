@@ -1,0 +1,12 @@
+# Isolated browser-test database; uses the same code and secret files, a different volume and loopback port.
+services:
+  db:
+    image: household-finance-db
+  backend:
+    image: household-finance-backend
+  frontend:
+    image: household-finance-frontend
+    ports: !override ["127.0.0.1:18080:8080"]
+  backup:
+    image: household-finance-backup
+    profiles: [manual-backup-test]
