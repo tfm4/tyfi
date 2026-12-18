@@ -13,13 +13,16 @@ The standalone app bundles Java and PostgreSQL. On Mac, copy a built `Tyfi.app` 
 
 ### macOS source setup
 
-1. Install and start Docker Desktop. Install Python 3 and Git.
-2. Open Terminal and run the commands below.
+Install and start Docker Desktop, then install Python 3 and Git. Open Terminal for the setup commands.
 
 ### Windows source setup
 
-1. Install WSL 2 with a Linux distribution and enable Docker Desktop's integration for that distribution. [Docker Desktop WSL 2 setup](https://docs.docker.com/desktop/features/wsl/)
-2. Open your WSL terminal and install Git and Python 3 in that distribution. Run the commands below inside WSL. Clone under your Linux home directory so setup can apply Linux file permissions.
+1. Install WSL 2 with a Linux distribution. Start Docker Desktop and enable WSL integration for that distribution. [Docker Desktop WSL 2 setup](https://docs.docker.com/desktop/features/wsl/)
+2. Open a terminal in that distribution and install Git and Python 3 there. Clone under your Linux home directory so setup can apply Linux file permissions.
+
+### Build and start Tyfi
+
+Run the same commands in Terminal on macOS or in your WSL terminal on Windows:
 
 ```sh
 cd ~
