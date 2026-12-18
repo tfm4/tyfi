@@ -10,6 +10,22 @@ Tyfi keeps one household on this computer. Java, PostgreSQL and the app are bund
 4. Import a bank statement in Data & reports, or enter transactions manually. Keep stable transaction IDs for repeat CSV imports. Importing transactions does not calculate or replace a reported account balance. Use Transactions → Uncategorized to classify records; category changes can optionally create a merchant rule for later imports.
 5. Review Bills suggestions. Suggestions are uncertain, not confirmed subscriptions. Only recent candidates appear by default. Dismiss incorrect suggestions or mark confirmed charges ended; full history remains available. Missing payments can mean delayed imports rather than cancellation.
 
+### Try a sample import and backup
+
+Use a disposable Tyfi household for this walkthrough, for example in a separate operating system user account.
+
+1. In **Accounts → Add account**, enter **Sample checking** as the account name and **Sample Bank** as the financial institution. Choose **CHECKING**, enter `$1,000.00` as the **Current balance**, and click **Save record**.
+2. Save the following as `tyfi-sample.csv`. In **Data & reports → Import transactions**, choose **Sample checking**, select the file, and click **Import CSV**.
+
+   ```csv
+   external_id,date,description,amount,currency,kind,category
+   sample-grocery-1,2026-11-01,Sample grocery purchase,-42.38,USD,EXPENSE,groceries
+   sample-refund-1,2026-11-02,Sample grocery refund,5.00,USD,REFUND,groceries
+   ```
+
+3. In **Transactions**, verify that the purchase and refund appear once each. Import the same file again and check that there are still two entries. In **Accounts**, verify that **Sample checking** still shows the recorded balance of `$1,000.00`.
+4. Choose **Tyfi → Back Up Now**, then **Tyfi → Show Data and Backups**. Confirm that a new `.tfb` file appears in the `backups` folder. To test recovery, follow the [restore steps below](#recovery-and-updates) in a disposable household and verify the same account balance and two transactions after signing back in.
+
 ## Optional bank linking
 
 Use your own approved Plaid production project. Do not copy another household's client ID/secret. On Mac, choose Tyfi → Configure My Plaid Access… and enter your production client ID and secret. Saving privately restarts local services and signs you out. Setup validates the local credential format; project approval, bank support and charges are checked separately when linking. Credentials are stored in an owner-only file outside the application, never included in a release or exposed to the app's browser UI. Existing installations with protected `plaid_client_id` / `plaid_secret` files remain supported.

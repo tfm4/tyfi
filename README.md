@@ -54,6 +54,8 @@ Use `docker compose stop` to stop Tyfi and `docker compose up -d --wait` to rest
 3. Review suggested transfers, possible duplicates, and recurring charges before confirming them. Imported transactions do not change the reported account balance.
 4. Open **Settings → Customize Tyfi** to choose a preset or turn on optional modules. [Accounting and module details](docs/ARCHITECTURE.md)
 
+If you are trying the standalone preview, follow the [sample import and backup walkthrough](desktop/standalone/README.md#try-a-sample-import-and-backup) with a disposable household.
+
 ## Data and backups
 
 - **Standalone macOS** stores data under `~/Library/Application Support/Tyfi`. **Standalone Windows** uses `%LOCALAPPDATA%\Tyfi`. On upgrade, Tyfi opens the previous preview's data folder if the new folder is absent. Use the app's backup and restore controls. Quit Tyfi before replacing the program files with a new build.
