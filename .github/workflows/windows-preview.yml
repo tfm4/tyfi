@@ -9,6 +9,14 @@ on:
         description: Run installer and WebView2 checks without repeating the portable stress suite
         type: boolean
         default: false
+      preview_artifact:
+        description: Optional Windows download, retained for one day
+        type: choice
+        default: none
+        options:
+          - none
+          - installer
+          - portable
 permissions:
   contents: read
 jobs:
@@ -79,10 +87,19 @@ jobs:
         if: ${{ !cancelled() && steps.portable.conclusion == 'success' }}
         shell: pwsh
         run: ./scripts/test-windows.ps1 -PackageDirectory .tools/windows-package-under-test/Tyfi
-      - uses: actions/upload-artifact@v4
+      - name: Upload the Windows installer preview
+        if: inputs.preview_artifact == 'installer'
+        uses: actions/upload-artifact@v4
         with:
           name: Tyfi-windows-preview
-          path: |
-            .tools/releases/Tyfi-*-windows-x64.zip
-            .tools/releases/Tyfi-*-windows-x64-setup.exe
-          retention-days: 7
+          path: .tools/releases/Tyfi-*-windows-x64-setup.exe
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload the portable Windows preview
+        if: inputs.preview_artifact == 'portable'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tyfi-windows-preview
+          path: .tools/releases/Tyfi-*-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 1

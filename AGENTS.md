@@ -31,3 +31,7 @@ Read docs/PHASE4.md and docs/PACKAGING.md. Reports use the effective posted ledg
 
 ## Ledger matching performance
 V10 provides partial indexes for candidate discovery. Discover transfers by positive/negative amount orientation and canonicalize pair UUIDs with least/greatest; the date window stays inclusive at three days. Compare explicit distinct source partitions for duplicates: a source-inequality self-join can explode on repeated same-source purchases. Suggestions never auto-confirm, remove source history or change balances. Keep the 50,000-row PostgreSQL regression and packaged concurrent stable-ID workload. Own and shut down custom executors, including the desktop control executor; package tests must exit without stranded threads.
+
+## Windows CI artifacts
+
+Leave `preview_artifact` set to `none` for routine Windows validation and reruns. When someone needs a downloadable preview, select only the installer or the portable ZIP and retain it for one day. GitHub Actions meters artifact storage by size and time, including how long a preview was stored before it expired.
